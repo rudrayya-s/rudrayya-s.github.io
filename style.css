@@ -358,3 +358,58 @@ html{scroll-behavior:smooth;scroll-padding-top:82px}
     object-position:center center;
   }
 }
+
+
+/* Tighten the hero composition: reduce empty space around portrait and copy */
+.hero-glass{
+  grid-template-columns:minmax(0,.88fr) minmax(0,1.12fr);
+  column-gap:clamp(12px,1.8vw,22px);
+  padding:clamp(18px,2.5vw,32px);
+}
+.hero-card-portrait{
+  width:100%;
+  margin:0;
+  justify-self:stretch;
+  align-self:center;
+}
+.hero-card-portrait img{
+  width:100%;
+  height:auto;
+  max-height:none;
+  object-fit:contain;
+  object-position:center center;
+}
+.hero-glass .hero-copy{
+  padding-left:0;
+}
+@media(max-width:900px) and (min-width:651px){
+  .hero-glass{
+    grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);
+    column-gap:14px;
+    padding:20px;
+  }
+}
+@media(max-width:650px){
+  .hero-glass{
+    padding:14px 14px 18px;
+    column-gap:0;
+  }
+  .hero-card-portrait{
+    width:100%;
+    max-width:none;
+    margin:0 0 2px;
+    justify-self:stretch;
+  }
+  .hero-card-portrait img{
+    display:block;
+    width:100%;
+    max-width:none;
+    height:auto;
+    max-height:none;
+    object-fit:contain;
+    object-position:center center;
+  }
+  .hero-glass .hero-copy{
+    padding:0 2px;
+  }
+}
