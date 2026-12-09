@@ -848,3 +848,61 @@ html,body{max-width:100%;overflow-x:clip}
   .portrait-wrap{grid-column:1;grid-row:1;max-width:340px;margin:0 auto}
   .hero-copy{grid-column:1;grid-row:2}
 }
+
+
+/* Final responsive hero layout: text-left/image-right on desktop, portrait-first on mobile */
+@media (min-width:651px){
+  .hero-grid{
+    grid-template-columns:minmax(0,1.12fr) minmax(300px,.78fr);
+    align-items:center;
+  }
+  .hero-copy{grid-column:1;grid-row:1}
+  .portrait-wrap{grid-column:2;grid-row:1}
+}
+@media (max-width:650px){
+  .hero{
+    padding-top:clamp(22px,6vw,34px);
+  }
+  .hero-grid{
+    display:grid;
+    grid-template-columns:minmax(0,1fr);
+    gap:28px;
+  }
+  .portrait-wrap{
+    grid-column:1;
+    grid-row:1;
+    width:100%;
+    max-width:390px;
+    margin:0 auto;
+    padding:18px;
+    border:1px solid rgba(255,255,255,.14);
+    border-radius:14px;
+    background:#182825;
+    box-shadow:0 18px 44px rgba(0,0,0,.2);
+  }
+  .portrait-frame{
+    width:100%;
+    padding:0;
+    background:transparent;
+    box-shadow:none;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+  }
+  .portrait{
+    width:84%;
+    height:auto;
+    max-height:none;
+    aspect-ratio:4 / 5;
+    object-fit:cover;
+    object-position:top center;
+  }
+  .portrait-caption{
+    width:84%;
+    height:64px;
+    padding:0 10px;
+  }
+  .hero-copy{grid-column:1;grid-row:2}
+  .note-top{top:32px;left:-8px}
+  .note-bottom{right:-8px;bottom:74px}
+}
