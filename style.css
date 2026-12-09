@@ -413,3 +413,67 @@ html{scroll-behavior:smooth;scroll-padding-top:82px}
     padding:0 2px;
   }
 }
+
+
+/* Mobile acceptance fix: make the glass card span the full available viewport */
+@media screen and (max-width:650px){
+  .hero{
+    display:flex;
+    width:100%;
+    box-sizing:border-box;
+    padding-left:4vw;
+    padding-right:4vw;
+    align-items:stretch;
+  }
+  .hero-grid{
+    display:block;
+    width:100%;
+    max-width:none;
+    min-width:0;
+    margin:0;
+    box-sizing:border-box;
+  }
+  .hero-glass{
+    display:grid;
+    grid-template-columns:minmax(0,1fr);
+    grid-template-rows:auto auto auto;
+    width:100%;
+    min-width:0;
+    max-width:none;
+    margin:0;
+    box-sizing:border-box;
+    justify-self:stretch;
+    padding:16px 16px 18px;
+  }
+  .hero-card-portrait{
+    grid-column:1;
+    grid-row:1;
+    display:block;
+    width:100%;
+    min-width:0;
+    max-width:none;
+    margin:0 0 8px;
+    box-sizing:border-box;
+  }
+  .hero-card-portrait img{
+    display:block;
+    width:100%;
+    max-width:none;
+    height:auto;
+    max-height:none;
+    margin:0;
+    object-fit:contain;
+    object-position:center center;
+  }
+  .hero-glass .hero-copy{
+    grid-column:1;
+    grid-row:2;
+    width:100%;
+    min-width:0;
+    box-sizing:border-box;
+  }
+  .hero-glass-tag{
+    grid-column:1;
+    grid-row:3;
+  }
+}
