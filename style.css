@@ -8,7 +8,7 @@
 .intro-done .intro-screen{opacity:0;visibility:hidden;pointer-events:none}
 .intro-pending main,.intro-pending .site-header,.intro-pending footer{visibility:hidden}
 .brand{font-size:1.55rem;letter-spacing:-.07em}
-.brand:before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--green);margin:0 0 3px 3px}
+
 .footer-brand{font-size:1.55rem}
 .hero h1{animation:hero-enter .9s .12s both}
 .portrait-frame{transition:transform .7s cubic-bezier(.2,.75,.25,1),box-shadow .7s}
