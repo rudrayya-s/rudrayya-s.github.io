@@ -249,3 +249,65 @@
  .hero-glass{padding:17px 15px}
  .hero-card-portrait img{height:clamp(215px,70vw,270px)}
 }
+
+
+/* Final hero polish: image stays inside the same glass card and scales by viewport */
+.hero-glass{
+  overflow:hidden;
+  grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);
+  column-gap:clamp(16px,2.8vw,38px);
+  background:linear-gradient(135deg,rgba(245,250,245,.14),rgba(245,250,245,.065));
+}
+.hero-card-portrait{
+  min-height:0;
+  align-self:center;
+  overflow:hidden;
+  border-radius:16px;
+  background:transparent;
+  -webkit-mask-image:radial-gradient(ellipse 78% 82% at 50% 48%,#000 68%,rgba(0,0,0,.88) 82%,transparent 100%);
+  mask-image:radial-gradient(ellipse 78% 82% at 50% 48%,#000 68%,rgba(0,0,0,.88) 82%,transparent 100%);
+}
+.hero-card-portrait img{
+  width:100%;
+  height:clamp(300px,42vw,540px);
+  max-height:68vh;
+  object-fit:contain;
+  object-position:center bottom;
+  clip-path:none;
+  filter:drop-shadow(0 18px 26px rgba(0,0,0,.2));
+  transition:transform .65s cubic-bezier(.2,.75,.25,1),filter .65s ease;
+}
+.hero-card-portrait:hover img{transform:translateY(-5px) scale(1.025);filter:drop-shadow(0 24px 30px rgba(0,0,0,.28))}
+.hero-glass .hero-copy,.hero-glass-tag{min-width:0}
+.hero-glass .hero-copy{animation:hero-copy-in .75s .12s both}
+@keyframes hero-copy-in{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+.btn,.nav a,.skill-card,.approach-card{transition:transform .24s ease,background-color .24s ease,border-color .24s ease,box-shadow .24s ease,opacity .24s ease}
+.btn:active,.nav a:active,.skill-card:active,.approach-card:active{transform:scale(.985)}
+.btn:focus-visible,.nav a:focus-visible,.menu-toggle:focus-visible{outline:2px solid var(--green);outline-offset:4px}
+html{scroll-behavior:smooth;scroll-padding-top:82px}
+@media(max-width:900px){
+ .hero-glass{grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);column-gap:18px}
+ .hero-card-portrait img{height:clamp(270px,42vw,430px)}
+}
+@media(max-width:650px){
+ .hero-glass{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto auto;gap:0;padding:clamp(16px,4.5vw,22px)}
+ .hero-card-portrait{grid-column:1;grid-row:1;width:100%;max-width:100%;margin:0 auto 6px;border-radius:14px;-webkit-mask-image:radial-gradient(ellipse 86% 82% at 50% 46%,#000 68%,transparent 100%);mask-image:radial-gradient(ellipse 86% 82% at 50% 46%,#000 68%,transparent 100%)}
+ .hero-card-portrait img{width:min(100%,340px);height:clamp(205px,62vw,310px);max-height:38svh;object-position:center bottom}
+ .hero-glass .hero-copy{grid-column:1;grid-row:2}
+ .hero-glass-tag{grid-column:1;grid-row:3}
+ .hero h1{font-size:clamp(2.45rem,10.7vw,3.8rem);line-height:1.02}
+ .hero-intro{font-size:clamp(.9rem,3.8vw,1rem);line-height:1.65}
+ .hero-meta{margin-top:24px;gap:9px 12px}
+ .hero .scroll-cue{margin-top:20px}
+ .hero-card-portrait:hover img{transform:none}
+ .hero-card-portrait:active img{transform:scale(1.012)}
+ /* Animated mobile navigation instead of an abrupt display toggle */
+ .nav{display:flex;visibility:hidden;opacity:0;pointer-events:none;transform:translateY(-8px);max-height:0;overflow:hidden;transition:opacity .22s ease,transform .22s ease,max-height .28s ease,visibility .22s}
+ .nav.is-open{visibility:visible;opacity:1;pointer-events:auto;transform:translateY(0);max-height:420px}
+ .nav a{flex:0 0 auto}
+}
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ .hero-glass .hero-copy,.hero-card-portrait img{animation:none;transition:none}
+ .btn,.nav a,.skill-card,.approach-card{transition:none}
+}
