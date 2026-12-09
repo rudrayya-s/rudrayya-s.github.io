@@ -675,3 +675,46 @@ html,body{max-width:100%;overflow-x:clip}
   .contact-section{overflow:hidden}
 }
 @media(prefers-reduced-motion:reduce){.work-card{transition:none}}
+
+
+/* Homepage-only portrait backdrop with a frosted glass content layer */
+.hero{
+  min-height:min(820px,calc(100svh - 78px));
+  display:flex;
+  align-items:center;
+  background-color:#101b1a;
+  background-image:linear-gradient(90deg,rgba(8,17,15,.82) 0%,rgba(8,17,15,.68) 48%,rgba(8,17,15,.32) 100%),url("assets/rudrayya-professional.jpg");
+  background-repeat:no-repeat;
+  background-size:cover;
+  background-position:center 34%;
+}
+.hero:before,.hero:after{z-index:0;pointer-events:none}
+.hero-grid{display:block;width:100%;max-width:1240px}
+.hero-glass{
+  display:block;
+  width:min(100%,850px);
+  margin:0 auto 0 0;
+  padding:clamp(28px,5vw,64px);
+  border:1px solid rgba(255,255,255,.25);
+  border-radius:22px;
+  background:linear-gradient(135deg,rgba(245,250,245,.19),rgba(245,250,245,.075));
+  box-shadow:0 24px 90px rgba(0,0,0,.25),inset 0 1px 0 rgba(255,255,255,.18);
+  -webkit-backdrop-filter:blur(18px) saturate(125%);
+  backdrop-filter:blur(18px) saturate(125%);
+}
+.hero-glass .hero-copy{padding:0}
+.hero-overline{margin-top:28px}
+.hero-glass-tag{margin-top:24px;color:#dce7df}
+.hero .scroll-cue{position:relative;z-index:2}
+@media(max-width:650px){
+  .hero{
+    min-height:calc(100svh - 68px);
+    padding:34px 5vw 28px;
+    background-image:linear-gradient(180deg,rgba(8,17,15,.32) 0%,rgba(8,17,15,.7) 42%,rgba(8,17,15,.84) 100%),url("assets/rudrayya-professional.jpg");
+    background-position:58% center;
+  }
+  .hero-glass{width:100%;margin:0 auto;padding:clamp(20px,5vw,28px);border-radius:18px}
+  .hero-overline{margin-top:22px}
+  .hero-meta{margin-top:25px}
+}
+@media(prefers-reduced-motion:reduce){.hero{background-attachment:scroll}}
