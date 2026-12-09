@@ -2,108 +2,131 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Portfolio of Rudrayya S, QA Engineer specializing in software testing, test automation, API testing and Power BI testing.">
-  <title>Rudrayya S | QA Engineer Portfolio</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101b1a">
+  <meta name="description" content="Rudrayya S — QA Engineer focused on software testing, test automation, API validation and Power BI testing.">
+  <title>Rudrayya S — QA Engineer</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <header class="topbar">
-    <a class="brand" href="#home">RS<span>.</span></a>
-    <nav aria-label="Main navigation">
-      <a href="#about">About</a><a href="#skills">Skills</a><a href="#experience">Experience</a>
-      <a href="#work">Testing areas</a><a href="#contact" class="nav-cta">Contact</a>
+  <div class="scroll-progress" aria-hidden="true"><span id="progress"></span></div>
+  <header class="site-header">
+    <a class="brand" href="#home" aria-label="Rudrayya S home">RS<span>.</span></a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false"><span></span><span></span></button>
+    <nav class="nav" id="mainNav" aria-label="Main navigation">
+      <a href="#about">About</a><a href="#skills">Skills</a><a href="#experience">Experience</a><a href="#approach">Approach</a><a class="nav-contact" href="#contact">Let's talk <span>↗</span></a>
     </nav>
   </header>
+
   <main>
-    <section class="hero section" id="home">
-      <div class="hero-copy">
-        <p class="eyebrow"><span class="pulse"></span> QA ENGINEER · SOFTWARE QUALITY</p>
-        <h1>Building confidence<br>through <em>quality.</em></h1>
-        <p class="intro">I'm Rudrayya S, a Quality Assurance Engineer focused on building reliable software through thoughtful testing, practical automation and continuous learning.</p>
-        <div class="hero-actions">
-          <a class="button primary" href="#contact">Get in touch <span>↗</span></a>
-          <a class="button secondary" href="#experience">Explore my experience</a>
+    <section class="hero" id="home">
+      <div class="hero-grid">
+        <div class="hero-copy reveal">
+          <div class="availability"><i></i> QUALITY ASSURANCE · SOFTWARE TESTING</div>
+          <p class="hero-overline">HELLO, I'M RUDRAYYA</p>
+          <h1>Making software<br>work <em>better.</em></h1>
+          <p class="hero-intro">I’m a QA Engineer who enjoys finding the details that make the difference—validating real-world workflows, improving test coverage and helping teams deliver dependable software.</p>
+          <div class="hero-buttons"><a class="btn btn-primary" href="#experience">Explore my work <span>↘</span></a><a class="btn btn-quiet" href="#contact">Get in touch <span>↗</span></a></div>
+          <div class="hero-meta"><span><b>01</b> Quality first</span><span><b>02</b> Curious by nature</span><span><b>03</b> Detail focused</span></div>
         </div>
-        <div class="quick-facts">
-          <div><strong>Manual + Automation</strong><span>Testing approach</span></div>
-          <div><strong>Java · Selenium · Cucumber</strong><span>Automation stack</span></div>
-          <div><strong>API · Power BI</strong><span>Testing focus</span></div>
+        <div class="portrait-wrap reveal">
+          <div class="portrait-frame">
+            <img src="assets/profile-rudrayya.jpg" alt="Portrait of Rudrayya S" class="portrait">
+            <div class="portrait-caption"><span class="caption-dot"></span><span><b>Rudrayya S</b><small>QA Engineer</small></span><span class="caption-arrow">↗</span></div>
+          </div>
+          <div class="floating-note note-top"><span class="note-icon">✓</span><span><b>Think critically</b><small>Test with purpose</small></span></div>
+          <div class="floating-note note-bottom"><span class="note-icon note-icon-dark">⌘</span><span><b>Manual + Automation</b><small>Quality at every step</small></span></div>
+          <div class="portrait-orbit"></div>
         </div>
       </div>
-      <div class="hero-art" aria-label="Quality assurance illustration">
-        <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
-        <div class="core-card">
-          <div class="check-icon">✓</div><p class="card-label">QUALITY CHECK</p>
-          <h2>Test.<br>Validate.<br><span>Deliver.</span></h2>
-          <div class="mini-line"><i></i><i></i><i></i><i></i><i></i></div>
-          <p class="card-foot">Curiosity · Precision · Quality</p>
-        </div>
-        <span class="float-tag tag-a">API Testing</span><span class="float-tag tag-b">Automation</span><span class="float-tag tag-c">Power BI</span>
+      <a class="scroll-cue" href="#about"><span></span> SCROLL TO EXPLORE</a>
+    </section>
+
+    <section class="section about-section" id="about">
+      <div class="section-label reveal"><span>01 / ABOUT</span><i></i></div>
+      <div class="section-main reveal"><p class="eyebrow">A LITTLE ABOUT ME</p><h2>Quality isn't a final step.<br>It's <em>how I think.</em></h2>
+        <div class="about-columns"><p class="about-lead">I bring a structured, detail-oriented approach to understanding requirements, validating application behaviour and improving product quality.</p><div class="about-detail"><p>My experience spans functional, regression and integration testing, test case design and execution, defect investigation, and test automation. I enjoy working closely with teams to turn requirements into meaningful checks and reliable outcomes.</p><p>I’m continuing to build my capabilities in automation and software quality engineering, with an emphasis on practical problem-solving and continuous improvement.</p></div></div>
       </div>
     </section>
-    <section class="section about" id="about">
-      <div class="section-kicker">01 / ABOUT</div><div class="section-content">
-        <h2>Quality is in<br>the <em>details.</em></h2><div class="about-text">
-          <p class="lead">I am a QA Engineer with hands-on experience across software quality assurance, test automation, API testing and Power BI testing. I bring a structured, detail-oriented approach to understanding requirements, validating application behaviour and improving product quality.</p>
-          <p>My experience includes functional, regression and integration testing, API testing, Power BI testing and test automation. I work on understanding requirements, designing and executing test cases, identifying and reproducing defects, validating fixes and improving test coverage.</p>
-          <p>I enjoy collaborating with cross-functional teams, investigating application behaviour and helping deliver reliable software. I’m keen to continue growing in QA automation and software quality engineering.</p>
-        </div>
-      </div>
-    </section>
-    <section class="section skills" id="skills">
-      <div class="section-kicker">02 / SKILLS</div><div class="section-content">
-        <h2>Tools of the <em>trade.</em></h2><div class="skill-grid">
-          <article class="skill-card"><span class="skill-number">01</span><h3>Test Automation</h3><p>Java · Selenium WebDriver · Cucumber BDD · Fluent Waits · CSS Selectors</p></article>
-          <article class="skill-card"><span class="skill-number">02</span><h3>Software Testing</h3><p>Functional · Manual · Regression · Integration · Test design and execution</p></article>
-          <article class="skill-card"><span class="skill-number">03</span><h3>API Testing</h3><p>API validation · Response verification · Data accuracy</p></article>
-          <article class="skill-card"><span class="skill-number">04</span><h3>BI Testing</h3><p>Power BI report and dashboard validation · Data checks</p></article>
-          <article class="skill-card"><span class="skill-number">05</span><h3>Tools & Collaboration</h3><p>Azure DevOps · Defect tracking · Cross-functional collaboration</p></article>
+
+    <section class="section skills-section" id="skills">
+      <div class="section-label reveal"><span>02 / SKILLS</span><i></i></div>
+      <div class="section-main"><p class="eyebrow reveal">WHAT I BRING TO THE TABLE</p><h2 class="reveal">A toolkit for<br><em>better quality.</em></h2>
+        <div class="skills-grid">
+          <article class="skill-card reveal"><span class="skill-index">01</span><div class="skill-symbol">⌘</div><h3>Test Automation</h3><p>Java, Selenium WebDriver, Cucumber BDD, Fluent Waits and CSS selectors.</p><div class="tags"><span>Java</span><span>Selenium</span><span>Cucumber</span></div></article>
+          <article class="skill-card reveal"><span class="skill-index">02</span><div class="skill-symbol">◎</div><h3>Software Testing</h3><p>Functional, manual, regression and integration testing with structured test design and execution.</p><div class="tags"><span>Test cases</span><span>Regression</span><span>Defects</span></div></article>
+          <article class="skill-card reveal"><span class="skill-index">03</span><div class="skill-symbol">↔</div><h3>API Testing</h3><p>API validation, response verification and checking data consistency against expected outcomes.</p><div class="tags"><span>Validation</span><span>Responses</span></div></article>
+          <article class="skill-card reveal"><span class="skill-index">04</span><div class="skill-symbol">▥</div><h3>Power BI Testing</h3><p>Report and dashboard validation, displayed-value checks and data accuracy verification.</p><div class="tags"><span>Reports</span><span>Data checks</span></div></article>
+          <article class="skill-card reveal"><span class="skill-index">05</span><div class="skill-symbol">↗</div><h3>Tools & Collaboration</h3><p>Azure DevOps, defect tracking, requirement discussions and cross-functional teamwork.</p><div class="tags"><span>Azure DevOps</span><span>Teamwork</span></div></article>
         </div>
       </div>
     </section>
-    <section class="section experience" id="experience">
-      <div class="section-kicker">03 / EXPERIENCE</div><div class="section-content">
-        <h2>My <em>experience.</em></h2><div class="timeline">
-          <article class="timeline-item"><div class="timeline-date">FEB 2025 — PRESENT</div><div><h3>QA Engineer I</h3><p class="company">AdvT Group</p>
-            <ul><li>Perform functional, regression and integration testing across application workflows.</li><li>Design and execute test cases based on requirements and acceptance criteria.</li><li>Identify, reproduce, document and track defects; retest fixes and perform regression validation.</li><li>Contribute to automation using Java, Selenium WebDriver and Cucumber BDD.</li><li>Carry out API and Power BI testing as part of quality validation.</li><li>Use Azure DevOps and collaborate with cross-functional teams to improve test coverage.</li></ul>
-          </div></article>
-          <article class="timeline-item"><div class="timeline-date">MAY 2022 — JUN 2022</div><div><h3>Intern</h3><p class="company">Compsoft Technology Solutions</p><p class="muted">Internship experience. Further responsibilities can be added when confirmed.</p></div></article>
+
+    <section class="section experience-section" id="experience">
+      <div class="section-label reveal"><span>03 / EXPERIENCE</span><i></i></div>
+      <div class="section-main"><p class="eyebrow reveal">WHERE I'VE BEEN</p><h2 class="reveal">Experience that<br><em>shapes perspective.</em></h2>
+        <div class="experience-list">
+          <article class="experience-item reveal"><div class="experience-date">FEB 2025 — PRESENT</div><div class="experience-body"><div class="experience-heading"><div><h3>QA Engineer I</h3><p class="company">AdvT Group</p></div><span class="current-pill"><i></i> Current role</span></div><ul><li>Perform functional, regression and integration testing across application workflows.</li><li>Design and execute test cases based on requirements and acceptance criteria.</li><li>Identify, reproduce, document and track defects; retest fixes and perform regression validation.</li><li>Contribute to test automation using Java, Selenium WebDriver and Cucumber BDD.</li><li>Carry out API and Power BI testing as part of quality validation.</li><li>Use Azure DevOps and collaborate with cross-functional teams to improve test coverage.</li></ul></div></article>
+          <article class="experience-item reveal"><div class="experience-date">MAY 2022 — JUN 2022</div><div class="experience-body"><h3>Intern</h3><p class="company">Compsoft Technology Solutions</p><p class="experience-note">Early professional experience and exposure to a technology workplace.</p></div></article>
         </div>
       </div>
     </section>
-    <section class="section work" id="work">
-      <div class="section-kicker">04 / TESTING AREAS</div><div class="section-content">
-        <h2>How I contribute to <em>quality.</em></h2><p class="section-note">A snapshot of the testing disciplines and capabilities I bring to software quality engineering.</p>
-        <div class="work-grid">
-          <div><span>01</span><h3>Functional & Regression</h3><p>Validate business workflows, expected behaviour and fixes across application changes.</p></div>
-          <div><span>02</span><h3>API Validation</h3><p>Check API behaviour, responses and data consistency against expected outcomes.</p></div>
-          <div><span>03</span><h3>Power BI Validation</h3><p>Verify report and dashboard content, displayed values and data accuracy.</p></div>
-          <div><span>04</span><h3>Automation</h3><p>Support repeatable test execution with Java, Selenium WebDriver and Cucumber BDD.</p></div>
+
+    <section class="section approach-section" id="approach">
+      <div class="section-label reveal"><span>04 / APPROACH</span><i></i></div>
+      <div class="section-main"><p class="eyebrow reveal">HOW I THINK ABOUT QUALITY</p><h2 class="reveal">A thoughtful process.<br><em>Reliable outcomes.</em></h2>
+        <div class="approach-grid">
+          <article class="approach-card reveal"><span>01</span><h3>Understand</h3><p>Clarify requirements, acceptance criteria and expected user behaviour.</p></article>
+          <article class="approach-card reveal"><span>02</span><h3>Design</h3><p>Build meaningful test scenarios that cover key workflows and edge cases.</p></article>
+          <article class="approach-card reveal"><span>03</span><h3>Validate</h3><p>Execute tests, investigate unexpected behaviour and communicate clear findings.</p></article>
+          <article class="approach-card reveal"><span>04</span><h3>Improve</h3><p>Retest fixes, run regression checks and strengthen coverage over time.</p></article>
         </div>
       </div>
     </section>
-    <section class="section education" id="education">
-      <div class="section-kicker">05 / EDUCATION</div><div class="section-content education-row">
-        <div><h2>Learning is <em>ongoing.</em></h2><p>Bachelor of Engineering — Computer Science and Engineering</p><p class="muted">Visvesvaraya Technological University (VTU)</p></div>
-        <div class="cgpa"><strong>8.1</strong><span>CGPA</span></div>
-      </div>
+
+    <section class="section education-section">
+      <div class="section-label reveal"><span>05 / EDUCATION</span><i></i></div>
+      <div class="section-main education-content reveal"><div><p class="eyebrow">FOUNDATION</p><h2>Built on a<br><em>curious mind.</em></h2><h3>Bachelor of Engineering</h3><p class="degree">Computer Science and Engineering</p><p class="muted">Visvesvaraya Technological University (VTU) · 2020–2024</p></div><div class="grade-card"><span>ACADEMIC PERFORMANCE</span><strong>8.1</strong><small>CGPA</small><i></i><p>BE · Computer Science</p></div></div>
     </section>
-    <section class="contact section" id="contact">
-      <div class="section-kicker">06 / CONTACT</div><div class="contact-content">
-        <p class="eyebrow">LET'S CONNECT</p><h2>Let's make software<br><em>work better.</em></h2>
-        <p>Open to connecting with recruiters, QA professionals and teams looking for a detail-oriented quality engineering professional.</p>
-        <div class="contact-links">
-          <a href="https://www.linkedin.com/in/rudrayya-s-2a1a8a250/" target="_blank" rel="noopener">LinkedIn ↗</a>
-          <a href="https://github.com/rudrayya-s" target="_blank" rel="noopener">GitHub ↗</a>
-        </div>
-      </div>
+
+    <section class="contact-section" id="contact">
+      <div class="contact-inner reveal"><p class="eyebrow">06 / GET IN TOUCH</p><p class="contact-kicker">HAVE A ROLE OR AN IDEA?</p><h2>Let's build<br><em>confidence.</em></h2><p class="contact-copy">I’m happy to connect with recruiters, QA professionals and teams who care about delivering dependable software.</p><div class="contact-actions"><a class="btn btn-light" href="https://www.linkedin.com/in/rudrayya-s-2a1a8a250/" target="_blank" rel="noopener noreferrer">Connect on LinkedIn <span>↗</span></a><a class="contact-text-link" href="https://github.com/rudrayya-s" target="_blank" rel="noopener noreferrer">View GitHub profile ↗</a></div></div>
+      <div class="contact-mark" aria-hidden="true">RS<span>.</span></div>
     </section>
   </main>
-  <footer><span>© <span id="year"></span> Rudrayya S</span><span>Independent professional portfolio · Quality-minded by design.</span></footer>
-  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+  <footer><a class="footer-brand" href="#home">RS<span>.</span></a><span>Designed with curiosity. Built around quality.</span><span>© <b id="year"></b> Rudrayya S</span></footer>
+  <script>
+    const menuToggle = document.getElementById('menuToggle');
+    const mainNav = document.getElementById('mainNav');
+    menuToggle.addEventListener('click', () => {
+      const open = menuToggle.getAttribute('aria-expanded') === 'true';
+      menuToggle.setAttribute('aria-expanded', String(!open));
+      menuToggle.setAttribute('aria-label', open ? 'Open navigation' : 'Close navigation');
+      mainNav.classList.toggle('is-open', !open);
+    });
+    mainNav.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+      mainNav.classList.remove('is-open');
+      menuToggle.setAttribute('aria-expanded', 'false');
+      menuToggle.setAttribute('aria-label', 'Open navigation');
+    }));
+    document.getElementById('year').textContent = new Date().getFullYear();
+    const progress = document.getElementById('progress');
+    window.addEventListener('scroll', () => {
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      progress.style.width = (max > 0 ? window.scrollY / max * 100 : 0) + '%';
+    }, { passive: true });
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+  </script>
 </body>
 </html>
