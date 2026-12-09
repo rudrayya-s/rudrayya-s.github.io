@@ -622,3 +622,56 @@ html{scroll-behavior:smooth;scroll-padding-top:82px}
   .hero-buttons .btn{width:100%;white-space:nowrap}
   .hero-intro{width:92%}
 }
+
+
+/* Portfolio polish: clear hierarchy, accessible contrast and responsive work showcase */
+html,body{max-width:100%;overflow-x:clip}
+.site-header{
+  background:rgba(16,27,26,.96);
+  border-bottom:1px solid rgba(255,255,255,.13);
+  color:#f4f7f3;
+  -webkit-backdrop-filter:blur(18px);
+  backdrop-filter:blur(18px);
+}
+.site-header .brand{color:#f4f7f3}
+.site-header .brand span{color:var(--green)}
+.site-header .nav a{color:#c5d2ca}
+.site-header .nav a:hover{color:#fff}
+.site-header .nav .nav-contact{color:var(--green);border-color:rgba(185,242,124,.45)}
+.site-header .menu-toggle{border-color:rgba(255,255,255,.3)}
+.site-header .menu-toggle span{background:#f4f7f3}
+.btn-light{color:#101b1a;background:#b9f27c}
+.btn-light:hover{background:#d0ffa0;color:#101b1a}
+.work-section{background:#f7f8f3}
+.work-intro{max-width:690px;color:var(--muted);margin:-12px 0 28px;font-size:.98rem}
+.work-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.work-card{min-width:0;min-height:300px;padding:26px 23px;background:#fff;border:1px solid #e0e5dc;display:flex;flex-direction:column;align-items:flex-start;transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease}
+.work-card:hover{transform:translateY(-5px);border-color:#a7c28f;box-shadow:0 16px 35px #213c2410}
+.work-number{font-size:.65rem;letter-spacing:.13em;font-weight:700;color:#789b5e}
+.work-card h3{font:600 1.28rem/1.2 var(--serif);letter-spacing:-.035em;margin:28px 0 12px}
+.work-card p{font-size:.86rem;color:var(--muted);margin:0 0 22px}
+.work-card .tags{margin-top:auto}
+.contact-section{isolation:isolate}
+.contact-mark{
+  right:clamp(1rem,5vw,5rem);
+  bottom:-.08em;
+  font-size:clamp(4.5rem,17vw,15rem);
+  line-height:.82;
+  max-width:90%;
+  white-space:nowrap;
+  letter-spacing:-.12em;
+  pointer-events:none;
+}
+.contact-inner{max-width:760px}
+@media(max-width:900px){.work-grid{grid-template-columns:1fr 1fr}.work-card:last-child{grid-column:1/-1}}
+@media(max-width:650px){
+  .site-header .nav{background:#101b1a;border-bottom:1px solid rgba(255,255,255,.16)}
+  .site-header .nav a{color:#e4eee7;border-color:rgba(255,255,255,.12)}
+  .site-header .nav .nav-contact{color:var(--green)}
+  .work-grid{grid-template-columns:1fr}
+  .work-card,.work-card:last-child{grid-column:auto;min-height:0}
+  .work-card h3{margin-top:18px}
+  .contact-mark{right:4vw;bottom:-.03em;font-size:clamp(4rem,19vw,8rem);max-width:92%}
+  .contact-section{overflow:hidden}
+}
+@media(prefers-reduced-motion:reduce){.work-card{transition:none}}
