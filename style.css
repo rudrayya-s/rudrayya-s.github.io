@@ -23,7 +23,7 @@
 /* Home-only photographic hero with a frosted-glass content layer */
 .hero{isolation:isolate;min-height:760px;padding:88px 10vw 52px;background:#101b1a;display:flex;flex-direction:column;justify-content:center}
 .hero:before,.hero:after{z-index:-1;pointer-events:none}
-.hero-backdrop{position:absolute;inset:0;z-index:-2;background-image:linear-gradient(90deg,#101b1a 0%,rgba(16,27,26,.97) 34%,rgba(16,27,26,.78) 54%,rgba(16,27,26,.12) 100%),url("assets/rudrayya-professional.png");background-repeat:no-repeat;background-size:100% 100%,auto 112%;background-position:center,right 34%;transform:scale(1.015);animation:hero-photo-in 1.4s ease both}
+.hero-backdrop{position:absolute;inset:0;z-index:-2;background-image:linear-gradient(90deg,#101b1a 0%,rgba(16,27,26,.97) 34%,rgba(16,27,26,.78) 54%,rgba(16,27,26,.12) 100%),url("assets/rudrayya-professional.jpg");background-repeat:no-repeat;background-size:100% 100%,auto 112%;background-position:center,right 34%;transform:scale(1.015);animation:hero-photo-in 1.4s ease both}
 .hero-grid{display:none}
 .hero-glass{position:relative;z-index:2;width:min(760px,100%);padding:clamp(28px,5vw,58px);border:1px solid rgba(255,255,255,.24);border-radius:22px;background:linear-gradient(135deg,rgba(245,250,245,.17),rgba(245,250,245,.07));backdrop-filter:blur(22px) saturate(135%);-webkit-backdrop-filter:blur(22px) saturate(135%);box-shadow:0 24px 80px rgba(0,0,0,.24),inset 0 1px 0 rgba(255,255,255,.2);margin:10px 0 0}
 .hero-glass:before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(120deg,rgba(255,255,255,.12),transparent 42%);opacity:.7}
@@ -38,7 +38,7 @@
 @keyframes hero-photo-in{from{opacity:.55;transform:scale(1.06)}to{opacity:1;transform:scale(1.015)}}
 @media(max-width:650px){
  .hero{min-height:780px;padding:58px 6vw 34px;justify-content:center}
- .hero-backdrop{background-position:center,center 17%;background-size:100% 100%,auto 68%;background-image:linear-gradient(180deg,rgba(8,18,16,.04) 0%,rgba(8,18,16,.12) 28%,rgba(8,18,16,.68) 58%,#101b1a 100%),url("assets/rudrayya-professional.png")}
+ .hero-backdrop{background-position:center,center 17%;background-size:100% 100%,auto 68%;background-image:linear-gradient(180deg,rgba(8,18,16,.04) 0%,rgba(8,18,16,.12) 28%,rgba(8,18,16,.68) 58%,#101b1a 100%),url("assets/rudrayya-professional.jpg")}
  .hero-glass{padding:28px 22px;border-radius:18px;margin-top:0}
  .hero h1{font-size:clamp(3.2rem,14vw,4.8rem)}
  .hero-meta{gap:10px 16px}
