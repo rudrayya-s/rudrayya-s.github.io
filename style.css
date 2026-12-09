@@ -240,3 +240,5 @@ footer span:nth-child(2){text-align:center}
  .intro-screen{display:none}
  .intro-pending main,.intro-pending .site-header,.intro-pending footer{visibility:visible}
 }
+
+.skip-link{position:fixed;top:10px;left:10px;z-index:120;padding:10px 14px;transform:translateY(-160%);border-radius:6px;background:var(--lime);color:var(--pine);font-weight:700;text-decoration:none;box-shadow:0 8px 25px rgba(0,0,0,.2)}.skip-link:focus{transform:translateY(0)}
