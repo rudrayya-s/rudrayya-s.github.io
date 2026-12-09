@@ -163,3 +163,29 @@
   .btn{padding:12px 14px;gap:12px;font-size:.82rem}
   .hero-meta{gap:8px 12px}
 }
+
+
+/* Keep the portrait fully visible beside the glass card, never underneath it */
+.hero{min-height:0;height:auto;padding-top:clamp(54px,8vh,92px);padding-bottom:clamp(38px,6vh,64px);overflow:hidden}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(280px,.82fr);align-items:center;gap:clamp(28px,5vw,72px);max-width:1240px}
+.hero-glass{width:100%;max-width:none;margin:0;min-width:0}
+.hero-portrait{position:relative;z-index:2;width:100%;min-width:0;display:flex;align-items:center;justify-content:center;padding:0}
+.hero-portrait img{display:block;width:100%;height:auto;max-height:min(78vh,760px);object-fit:contain;object-position:center;filter:none;border-radius:4px;box-shadow:0 28px 70px rgba(0,0,0,.28)}
+.hero .scroll-cue{grid-column:1/-1;margin-top:26px}
+@media (min-width:651px) and (max-width:1100px){
+ .hero-grid{grid-template-columns:minmax(0,1fr) minmax(240px,.78fr);gap:24px}
+ .hero-glass{padding:clamp(22px,3vw,34px)}
+ .hero-portrait img{max-height:68vh}
+}
+@media (max-width:650px){
+ .hero{padding:calc(28px + env(safe-area-inset-top)) 6vw calc(28px + env(safe-area-inset-bottom))}
+ .hero-grid{grid-template-columns:minmax(0,1fr);gap:22px}
+ .hero-portrait{grid-row:1}
+ .hero-portrait img{width:min(100%,390px);max-height:58vh;object-fit:contain;object-position:center}
+ .hero-glass{grid-row:2;padding:24px 20px}
+ .hero .scroll-cue{grid-column:1;margin-top:22px}
+}
+@media (max-width:380px){
+ .hero-portrait img{max-height:52vh}
+ .hero-glass{padding:21px 17px}
+}
