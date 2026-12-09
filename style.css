@@ -19,3 +19,31 @@
 @keyframes fade-in{to{opacity:1}}
 @keyframes hero-enter{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
 @media(prefers-reduced-motion:reduce){.intro-screen{display:none}.intro-pending main,.intro-pending .site-header,.intro-pending footer{visibility:visible}.intro-word,.intro-line,.intro-screen p,.hero h1{animation:none}}
+
+/* Home-only photographic hero with a frosted-glass content layer */
+.hero{isolation:isolate;min-height:760px;padding:88px 10vw 52px;background:#101b1a;display:flex;flex-direction:column;justify-content:center}
+.hero:before,.hero:after{z-index:-1;pointer-events:none}
+.hero-backdrop{position:absolute;inset:0;z-index:-2;background-image:linear-gradient(90deg,rgba(8,18,16,.94) 0%,rgba(8,18,16,.77) 48%,rgba(8,18,16,.3) 100%),linear-gradient(0deg,rgba(8,18,16,.48),rgba(8,18,16,.1)),url("assets/rudrayya-portrait.webp");background-size:cover;background-position:center 27%;transform:scale(1.015);animation:hero-photo-in 1.4s ease both}
+.hero-grid{display:none}
+.hero-glass{position:relative;z-index:2;width:min(760px,100%);padding:clamp(28px,5vw,58px);border:1px solid rgba(255,255,255,.24);border-radius:22px;background:linear-gradient(135deg,rgba(245,250,245,.17),rgba(245,250,245,.07));backdrop-filter:blur(22px) saturate(135%);-webkit-backdrop-filter:blur(22px) saturate(135%);box-shadow:0 24px 80px rgba(0,0,0,.24),inset 0 1px 0 rgba(255,255,255,.2);margin:10px 0 0}
+.hero-glass:before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(120deg,rgba(255,255,255,.12),transparent 42%);opacity:.7}
+.hero-glass .hero-copy{position:relative;z-index:1;padding:0}
+.hero h1{font-size:clamp(3.4rem,6.5vw,6rem)}
+.hero-intro{max-width:590px}
+.hero-meta{border-color:rgba(255,255,255,.24)}
+.hero-glass-tag{position:relative;z-index:2;display:flex;align-items:center;gap:9px;margin:18px 0 0 10px;color:rgba(255,255,255,.78);font-size:.64rem;letter-spacing:.18em;font-weight:700}
+.hero-glass-tag i{font-style:normal;color:var(--green)}
+.glass-tag-dot{width:7px;height:7px;background:var(--green);border-radius:50%;box-shadow:0 0 0 5px rgba(185,242,124,.16)}
+.hero .scroll-cue{position:relative;z-index:2;width:100%}
+@keyframes hero-photo-in{from{opacity:.55;transform:scale(1.06)}to{opacity:1;transform:scale(1.015)}}
+@media(max-width:650px){
+ .hero{min-height:780px;padding:58px 6vw 34px;justify-content:center}
+ .hero-backdrop{background-position:58% center;background-image:linear-gradient(180deg,rgba(8,18,16,.55),rgba(8,18,16,.86) 48%,rgba(8,18,16,.93)),url("assets/rudrayya-portrait.webp")}
+ .hero-glass{padding:28px 22px;border-radius:18px;margin-top:0}
+ .hero h1{font-size:clamp(3.2rem,14vw,4.8rem)}
+ .hero-meta{gap:10px 16px}
+ .hero-meta span{font-size:.65rem}
+ .hero-glass-tag{margin-left:5px;font-size:.58rem}
+ .hero .scroll-cue{margin-top:35px}
+}
+@media(prefers-reduced-motion:reduce){.hero-backdrop{animation:none}}
