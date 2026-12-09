@@ -833,3 +833,18 @@ html,body{max-width:100%;overflow-x:clip}
   .contact-section{overflow:hidden}
   .contact-mark{right:4vw;bottom:-.02em;font-size:clamp(3.8rem,17vw,7rem);max-width:92%}
 }
+
+
+/* Requested hero order: original portrait first, introduction second */
+@media (min-width:651px){
+  .hero-grid{
+    grid-template-columns:minmax(300px,.78fr) minmax(0,1.12fr);
+  }
+  .portrait-wrap{grid-column:1;grid-row:1}
+  .hero-copy{grid-column:2;grid-row:1}
+}
+@media (max-width:650px){
+  .hero-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:28px}
+  .portrait-wrap{grid-column:1;grid-row:1;max-width:340px;margin:0 auto}
+  .hero-copy{grid-column:1;grid-row:2}
+}
