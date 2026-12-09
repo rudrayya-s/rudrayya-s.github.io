@@ -311,3 +311,50 @@ html{scroll-behavior:smooth;scroll-padding-top:82px}
  .hero-glass .hero-copy,.hero-card-portrait img{animation:none;transition:none}
  .btn,.nav a,.skill-card,.approach-card{transition:none}
 }
+
+
+/* Portrait acceptance: show the complete original photo without cutout effects */
+.hero-card-portrait{
+  overflow:visible;
+  border-radius:0;
+  -webkit-mask-image:none;
+  mask-image:none;
+  background:transparent;
+}
+.hero-card-portrait img{
+  display:block;
+  width:100%;
+  height:clamp(280px,42vw,540px);
+  max-height:68vh;
+  object-fit:contain;
+  object-position:center center;
+  clip-path:none;
+  filter:none;
+  transform:none;
+}
+.hero-card-portrait:hover img,
+.hero-card-portrait:active img{
+  filter:none;
+  transform:none;
+}
+@media(max-width:900px){
+  .hero-card-portrait img{
+    height:clamp(250px,42vw,430px);
+    max-height:62vh;
+  }
+}
+@media(max-width:650px){
+  .hero-card-portrait{
+    overflow:visible;
+    border-radius:0;
+    -webkit-mask-image:none;
+    mask-image:none;
+  }
+  .hero-card-portrait img{
+    width:min(100%,340px);
+    height:clamp(210px,62vw,310px);
+    max-height:40svh;
+    object-fit:contain;
+    object-position:center center;
+  }
+}
