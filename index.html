@@ -4,17 +4,18 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#101b1a">
-  <meta name="description" content="Rudrayya S — QA Engineer focused on software testing, test automation, API validation and Power BI testing.">
+  <meta name="description" content="Rudrayya S — folio. focused on software testing, test automation, API validation and Power BI testing.">
   <title>Rudrayya S — QA Engineer</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body class="intro-pending">
+  <div class="intro-screen" id="introScreen" aria-label="Portfolio introduction"><div class="intro-word">folio<span>.</span></div><div class="intro-line"></div><p>AN INDEPENDENT CREATIVE SPACE</p></div>
   <div class="scroll-progress" aria-hidden="true"><span id="progress"></span></div>
   <header class="site-header">
-    <a class="brand" href="#home" aria-label="Rudrayya S home">RS<span>.</span></a>
+    <a class="brand" href="#home" aria-label="folio home">folio<span>.</span></a>
     <button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false"><span></span><span></span></button>
     <nav class="nav" id="mainNav" aria-label="Main navigation">
       <a href="#about">About</a><a href="#skills">Skills</a><a href="#experience">Experience</a><a href="#approach">Approach</a><a class="nav-contact" href="#contact">Let's talk <span>↗</span></a>
@@ -34,7 +35,7 @@
         </div>
         <div class="portrait-wrap reveal">
           <div class="portrait-frame">
-            <img src="assets/profile-rudrayya.jpg" alt="Portrait of Rudrayya S" class="portrait">
+            <img src="assets/rudrayya-portrait.webp" alt="Portrait of Rudrayya S" class="portrait">
             <div class="portrait-caption"><span class="caption-dot"></span><span><b>Rudrayya S</b><small>QA Engineer</small></span><span class="caption-arrow">↗</span></div>
           </div>
           <div class="floating-note note-top"><span class="note-icon">✓</span><span><b>Think critically</b><small>Test with purpose</small></span></div>
@@ -94,10 +95,10 @@
 
     <section class="contact-section" id="contact">
       <div class="contact-inner reveal"><p class="eyebrow">06 / GET IN TOUCH</p><p class="contact-kicker">HAVE A ROLE OR AN IDEA?</p><h2>Let's build<br><em>confidence.</em></h2><p class="contact-copy">I’m happy to connect with recruiters, QA professionals and teams who care about delivering dependable software.</p><div class="contact-actions"><a class="btn btn-light" href="https://www.linkedin.com/in/rudrayya-s-2a1a8a250/" target="_blank" rel="noopener noreferrer">Connect on LinkedIn <span>↗</span></a><a class="contact-text-link" href="https://github.com/rudrayya-s" target="_blank" rel="noopener noreferrer">View GitHub profile ↗</a></div></div>
-      <div class="contact-mark" aria-hidden="true">RS<span>.</span></div>
+      <div class="contact-mark" aria-hidden="true">folio<span>.</span></div>
     </section>
   </main>
-  <footer><a class="footer-brand" href="#home">RS<span>.</span></a><span>Designed with curiosity. Built around quality.</span><span>© <b id="year"></b> Rudrayya S</span></footer>
+  <footer><a class="footer-brand" href="#home">folio<span>.</span></a><span>Designed with curiosity. Built around quality.</span><span>© <b id="year"></b> Rudrayya S</span></footer>
   <script>
     const menuToggle = document.getElementById('menuToggle');
     const mainNav = document.getElementById('mainNav');
@@ -113,6 +114,12 @@
       menuToggle.setAttribute('aria-label', 'Open navigation');
     }));
     document.getElementById('year').textContent = new Date().getFullYear();
+    window.addEventListener('load', () => {
+      window.setTimeout(() => {
+        document.body.classList.remove('intro-pending');
+        document.getElementById('introScreen')?.classList.add('intro-done');
+      }, 550);
+    });
     const progress = document.getElementById('progress');
     window.addEventListener('scroll', () => {
       const max = document.documentElement.scrollHeight - window.innerHeight;
