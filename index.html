@@ -18,9 +18,8 @@
   <link rel="stylesheet" href="style.css">
   <noscript><style>.intro-screen{display:none!important}.intro-pending main,.intro-pending .site-header,.intro-pending footer{visibility:visible!important}.reveal{opacity:1!important;transform:none!important}</style></noscript>
 </head>
-<body class="intro-pending">
+<body>
   <a class="skip-link" href="#main-content">Skip to content</a>
-  <div class="intro-screen" id="introScreen" aria-label="Portfolio introduction"><div class="intro-word">folio<span>.</span></div><div class="intro-line"></div><p>AN INDEPENDENT CREATIVE SPACE</p></div>
   <div class="scroll-progress" aria-hidden="true"><span id="progress"></span></div>
   <header class="site-header">
 <a class="brand" href="#home" aria-label="folio home">folio<span>.</span></a>
@@ -133,13 +132,7 @@
       }
     });
     document.getElementById('year').textContent = new Date().getFullYear();
-    window.addEventListener('load', () => {
-      window.setTimeout(() => {
-        document.body.classList.remove('intro-pending');
-        document.body.classList.add('intro-done');
-      }, 550);
-    });
-    const themeToggle = document.getElementById('themeToggle');
+const themeToggle = document.getElementById('themeToggle');
     themeToggle.addEventListener('click', () => {
       const light = document.body.classList.toggle('light-hero');
       themeToggle.setAttribute('aria-label', light ? 'Switch to dark theme' : 'Switch to light theme');
@@ -150,20 +143,7 @@
       const max = document.documentElement.scrollHeight - window.innerHeight;
       progress.style.width = (max > 0 ? window.scrollY / max * 100 : 0) + '%';
     }, { passive: true });
-    if ('IntersectionObserver' in window) {
-      document.body.classList.add('js-enabled');
-      const observer = new IntersectionObserver(entries => {
-        entries.forEach(entry => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('visible');
-            observer.unobserve(entry.target);
-          }
-        });
-      }, { threshold: 0.12 });
-      document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
-    } else {
-      document.querySelectorAll('.reveal').forEach(el => el.classList.add('visible'));
-    }
+    document.querySelectorAll('.reveal').forEach(el => el.classList.add('visible'));
   </script>
 </body>
 </html>
