@@ -20,33 +20,38 @@
   <a class="skip-link" href="#main">Skip to content</a>
   <div class="reading-progress" aria-hidden="true"><span id="progress"></span></div>
   <header class="header" id="top">
-    <a class="wordmark" href="#top" aria-label="Rudrayya home">R<span>.</span></a>
+    <a class="wordmark" href="#top" aria-label="Rudrayya home">folio<span>.</span></a>
     <button class="menu-button" id="menuButton" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="siteNav"><span></span><span></span></button>
     <nav class="nav" id="siteNav" aria-label="Main navigation">
-      <a href="#about">About</a><a href="#expertise">Expertise</a><a href="#work">Selected work</a><a href="#experience">Experience</a><a href="#education">Education</a><a class="nav-cta" href="#contact">Let's talk <span>↗</span></a>
+      <a href="#top">Home</a><a href="#about">About</a><a href="#expertise">Skills</a><a href="#experience">Experience</a><a href="#work">Projects</a><a href="#education">Education</a><a class="nav-cta" href="#contact">Contact</a>
     </nav>
   </header>
 
   <main id="main">
     <section class="hero" aria-labelledby="hero-title">
-      <div class="hero-grid">
+      <div class="hero-content hero-grid">
         <div class="hero-copy">
-          <p class="kicker"><span class="status-dot"></span> QA ENGINEER <span class="kicker-line"></span> INDIA</p>
-          <h1 id="hero-title">Make it work.<br><em>Make it right.</em></h1>
+          <p class="hero-greeting"><span class="status-dot"></span>Hello, I'm</p>
+          <h1 id="hero-title">Rudrayya S</h1>
+          <p class="hero-tagline">I turn Quality into<br><strong>Confidence.</strong></p>
           <p class="hero-description">I'm Rudrayya — a QA Engineer who brings clarity to complex workflows and confidence to software releases.</p>
-          <div class="hero-actions">
-            <a class="button button-accent" href="#work">Explore my work <span>↘</span></a>
-            <a class="text-link" href="#contact">Get in touch <span>↗</span></a>
+          <div class="hero-actions hero-buttons">
+            <a class="button button-accent" href="#work">Explore My Work <span>›</span></a>
+            <a class="button button-secondary" href="#contact">Get in Touch <span>✉</span></a>
           </div>
-          <div class="hero-footnote"><span>01 / 06</span><span>QUALITY IS BUILT INTO EVERY STEP.</span></div>
+          <div class="hero-values" aria-label="Professional values">
+            <div class="hero-value"><span class="value-icon" aria-hidden="true">◇</span><b>Quality First</b></div>
+            <div class="hero-value"><span class="value-icon" aria-hidden="true">↗</span><b>Driven to Improve</b></div>
+            <div class="hero-value"><span class="value-icon" aria-hidden="true">◎</span><b>Team Player</b></div>
+          </div>
         </div>
         <div class="portrait-wrap">
-          <div class="portrait-frame"><img src="assets/rudrayya-professional.jpg" alt="Portrait of Rudrayya S" class="portrait"></div>
+          <div class="portrait-frame"><img src="assets/rudrayya-professional.jpg" alt="Rudrayya S" class="portrait hero-portrait"></div>
           <div class="portrait-caption"><span>RUDRAYYA S</span><span>SOFTWARE QUALITY · TEST AUTOMATION</span></div>
           <span class="portrait-index" aria-hidden="true">RS—01</span>
         </div>
       </div>
-      <a class="scroll-indicator" href="#about"><span>SCROLL TO EXPLORE</span><i aria-hidden="true"></i></a>
+      <a class="scroll-cue scroll-indicator" href="#about"><span>Scroll Down</span><i aria-hidden="true"></i></a>
     </section>
 
     <section class="section intro-section" id="about">
@@ -116,7 +121,7 @@
     </section>
   </main>
 
-  <footer class="footer"><a class="wordmark footer-mark" href="#top">R<span>.</span></a><span>Designed with curiosity. Built around quality.</span><span>© <b id="year"></b> Rudrayya S</span></footer>
+  <footer class="footer"><a class="wordmark footer-mark" href="#top">folio<span>.</span></a><span>Designed with curiosity. Built around quality.</span><span>© <b id="year"></b> Rudrayya S</span></footer>
 
   <script>
     const menuButton = document.getElementById('menuButton');
