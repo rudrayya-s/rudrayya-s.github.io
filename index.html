@@ -16,6 +16,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
+  <noscript><style>.intro-screen{display:none!important}.intro-pending main,.intro-pending .site-header,.intro-pending footer{visibility:visible!important}.reveal{opacity:1!important;transform:none!important}</style></noscript>
 </head>
 <body class="intro-pending">
   <a class="skip-link" href="#main-content">Skip to content</a>
@@ -113,11 +114,24 @@
       menuToggle.setAttribute('aria-label', open ? 'Open navigation' : 'Close navigation');
       mainNav.classList.toggle('is-open', !open);
     });
-    mainNav.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+    const closeMobileNav = (restoreFocus = false) => {
       mainNav.classList.remove('is-open');
       menuToggle.setAttribute('aria-expanded', 'false');
       menuToggle.setAttribute('aria-label', 'Open navigation');
-    }));
+      if (restoreFocus) menuToggle.focus();
+    };
+    mainNav.querySelectorAll('a').forEach(link => link.addEventListener('click', () => closeMobileNav()));
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && menuToggle.getAttribute('aria-expanded') === 'true') {
+        closeMobileNav(true);
+      }
+    });
+    document.addEventListener('click', event => {
+      if (menuToggle.getAttribute('aria-expanded') === 'true' &&
+          !event.target.closest('.site-header')) {
+        closeMobileNav();
+      }
+    });
     document.getElementById('year').textContent = new Date().getFullYear();
     window.addEventListener('load', () => {
       window.setTimeout(() => {
@@ -136,15 +150,20 @@
       const max = document.documentElement.scrollHeight - window.innerHeight;
       progress.style.width = (max > 0 ? window.scrollY / max * 100 : 0) + '%';
     }, { passive: true });
-    const observer = new IntersectionObserver(entries => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('visible');
-          observer.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.12 });
-    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    if ('IntersectionObserver' in window) {
+      document.body.classList.add('js-enabled');
+      const observer = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12 });
+      document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    } else {
+      document.querySelectorAll('.reveal').forEach(el => el.classList.add('visible'));
+    }
   </script>
 </body>
 </html>
