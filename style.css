@@ -950,3 +950,79 @@ body{overflow-x:hidden;background:var(--paper)}
 @media (prefers-reduced-motion:reduce){
   .hero-actions .button{transition:none}
 }
+
+
+/* Mobile navigation and reliable Home navigation */
+.menu-button{
+  width:44px;
+  height:44px;
+  padding:10px;
+  border:1px solid rgba(255,255,255,.22);
+  border-radius:10px;
+  background:rgba(255,255,255,.06);
+  color:#fff;
+  align-items:center;
+  justify-content:center;
+  flex-direction:column;
+  gap:6px;
+  cursor:pointer;
+  -webkit-tap-highlight-color:transparent;
+  touch-action:manipulation;
+  position:relative;
+  z-index:202;
+}
+.menu-button span{
+  display:block;
+  width:20px;
+  height:2px;
+  border-radius:2px;
+  background:#fff;
+  transition:transform .2s ease,opacity .2s ease;
+}
+.menu-button[aria-expanded="true"] span:first-child{transform:translateY(4px) rotate(45deg)}
+.menu-button[aria-expanded="true"] span:last-child{transform:translateY(-4px) rotate(-45deg)}
+.nav{z-index:201}
+@media (max-width:768px){
+  .header{z-index:300;overflow:visible}
+  .menu-button{display:flex;flex:0 0 44px}
+  .nav{
+    top:100%;
+    z-index:301;
+    max-height:0;
+    overflow-x:hidden;
+    overflow-y:auto;
+    overscroll-behavior:contain;
+    -webkit-overflow-scrolling:touch;
+    padding-left:6vw;
+    padding-right:6vw;
+    box-shadow:0 18px 28px rgba(0,0,0,.24);
+  }
+  .nav.is-open{
+    max-height:min(72vh,520px);
+    overflow-y:auto;
+    padding-top:12px;
+    padding-bottom:20px;
+    visibility:visible;
+    opacity:1;
+    pointer-events:auto;
+  }
+  .nav a{
+    display:block;
+    min-height:48px;
+    padding:13px 4px;
+    line-height:1.4;
+    touch-action:manipulation;
+  }
+  .nav .nav-cta{
+    min-height:46px;
+    margin:12px 0 0;
+    padding:13px 18px;
+  }
+  .wordmark,.menu-button{ -webkit-tap-highlight-color:transparent }
+  html{scroll-padding-top:78px;scroll-behavior:smooth}
+  main section[id]{scroll-margin-top:78px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .menu-button span{transition:none}
+}
