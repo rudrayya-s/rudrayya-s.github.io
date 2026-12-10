@@ -149,7 +149,19 @@ section[id]{scroll-margin-top:88px}
 footer{display:flex;min-height:88px;align-items:center;justify-content:space-between;gap:18px;padding:20px max(7vw,calc((100vw - var(--content))/2));background:#09130f;color:#9aaba0;font-size:.68rem}
 footer .footer-brand{color:#f6f8f2;font-size:1.5rem}
 footer span:nth-child(2){text-align:center}
-.reveal,.reveal.visible{opacity:1;transform:none;visibility:visible}
+.reveal {
+  opacity: 0;
+  transform: translate3d(0, 22px, 0);
+  visibility: hidden;
+  transition: opacity .65s ease, transform .65s cubic-bezier(.2,.7,.2,1), visibility .65s;
+  will-change: opacity, transform;
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  visibility: visible;
+  will-change: auto;
+}
 @media(min-width:769px){
   .hero {
     min-height: auto;
@@ -644,5 +656,24 @@ footer {
 
   .scroll-cue {
     right: 0;
+  }
+}
+
+
+/* Scroll feedback: clear progress and gentle section entrance. */
+.scroll-progress {
+  height: 3px;
+  background: rgba(132, 204, 22, .12);
+}
+.scroll-progress span {
+  transition: width .08s linear;
+}
+@media (prefers-reduced-motion: reduce) {
+  .reveal,
+  .reveal.visible {
+    opacity: 1;
+    transform: none;
+    visibility: visible;
+    will-change: auto;
   }
 }
