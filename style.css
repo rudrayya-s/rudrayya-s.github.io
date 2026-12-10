@@ -151,7 +151,9 @@ footer .footer-brand{color:#f6f8f2;font-size:1.5rem}
 footer span:nth-child(2){text-align:center}
 .reveal,.reveal.visible{opacity:1;transform:none;visibility:visible}
 @media(min-width:769px){
- .hero{background:#121a17}
+ .hero{min-height:clamp(640px,85vh,860px);background:#121a17}
+ .hero-content{min-height:auto}
+ .hero-portrait{align-self:center;border:1px solid rgba(255,255,255,.16);border-radius:20px;filter:drop-shadow(0 22px 45px rgba(0,0,0,.24))}
  .hero-buttons{align-items:flex-start;justify-content:flex-start;flex-direction:row;flex-wrap:wrap}
  .scroll-label{writing-mode:vertical-rl;transform:rotate(180deg)}
 }
