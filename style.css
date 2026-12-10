@@ -289,3 +289,67 @@ footer span:nth-child(2){text-align:center}
  html{scroll-behavior:auto}
  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
 }
+
+/* Forest & Lime theme refinement — Good1 visual baseline preserved */
+:root{
+  --forest:#121a17;
+  --paper:#f5f7f2;
+  --ink:#17231f;
+  --lime:#84cc16;
+  --emerald:#2e6f40;
+  --emerald-soft:#e8f1e7;
+}
+
+/* Bright lime remains the signature accent on dark surfaces. */
+.hero,
+.contact-section,
+.grade-card{
+  --surface-accent:var(--lime);
+}
+
+/* Deep emerald gives light sections a calmer, higher-contrast accent. */
+.section-label,
+.eyebrow,
+.section h2 em,
+.contact-section h2 em,
+.skill-index,
+.work-number,
+.approach-card>span,
+.experience-date{
+  color:var(--emerald);
+}
+
+.skill-symbol{
+  background:var(--emerald-soft);
+  color:var(--emerald);
+}
+
+.current-pill{
+  border-color:#b9d0bb;
+  color:var(--emerald);
+}
+.current-pill i{
+  background:var(--emerald);
+}
+
+.tags span{
+  padding:5px 10px;
+  border:1px solid #cbdccb;
+  border-radius:7px;
+  background:#edf4eb;
+  color:#245b35;
+  font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,"Liberation Mono",monospace;
+  font-size:.65rem;
+  font-weight:600;
+  letter-spacing:-.025em;
+}
+
+.section-label i{
+  background:#b8cdb9;
+}
+
+.skill-card:hover,
+.work-card:hover{
+  border-color:#9fbea2;
+}
+
