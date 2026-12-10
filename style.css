@@ -490,3 +490,92 @@ section[id]{scroll-margin-top:90px}
 @media(prefers-reduced-motion:reduce){
  .hero,.hero *{scroll-behavior:auto!important;transition:none!important;animation:none!important}
 }
+
+
+/* Final responsive hero legibility and alignment corrections */
+@media (min-width: 769px) {
+  .hero { min-height: 100vh; min-height: 100svh; }
+  .hero-buttons { align-items: flex-start; justify-content: flex-start; }
+}
+@media (max-width: 768px) {
+  .hero {
+    min-height: 100vh;
+    min-height: 100svh;
+    padding-top: 240px;
+    padding-bottom: 178px;
+    background-position: center top;
+    background-image:
+      linear-gradient(
+        180deg,
+        rgba(17, 28, 24, 0.55) 0%,
+        rgba(17, 28, 24, 0.72) 48%,
+        rgba(17, 28, 24, 0.92) 100%
+      ),
+      url("assets/rudrayya-professional.jpg");
+  }
+  .hero-content {
+    min-height: auto;
+    align-items: flex-start;
+  }
+  .hero-copy {
+    width: min(100%, 540px);
+    padding-top: 0;
+    opacity: 1;
+    filter: none;
+  }
+  .hero-copy,
+  .hero-copy * {
+    opacity: 1;
+  }
+  .hero h1,
+  .hero-tagline,
+  .hero-intro,
+  .availability,
+  .hero-values b {
+    color: #ffffff;
+  }
+  .hero-tagline strong,
+  .availability i,
+  .hero-values svg {
+    color: #84cc16;
+    stroke: #84cc16;
+  }
+  .hero-intro { color: rgba(255,255,255,.94); }
+  .hero-buttons {
+    align-items: flex-start;
+    justify-content: flex-start;
+    flex-direction: column;
+    width: max-content;
+    max-width: 100%;
+  }
+  .hero-buttons .btn {
+    align-self: flex-start;
+    opacity: 1;
+  }
+  .hero-values {
+    bottom: -145px;
+    opacity: 1;
+    filter: none;
+  }
+  .hero-values div {
+    opacity: 1;
+    background: rgba(17, 28, 24, 0.38);
+  }
+  .hero-values b { color: #ffffff; }
+  .site-header .nav,
+  .site-header .nav a,
+  .site-header .theme-toggle,
+  .site-header .menu-toggle {
+    opacity: 1;
+    filter: none;
+  }
+  .site-header .nav.is-open {
+    background: #111c18;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+  .site-header .nav a { color: #ffffff; }
+  .site-header .nav a:hover,
+  .site-header .nav a.is-active,
+  .site-header .nav .nav-contact { color: #84cc16; }
+}
