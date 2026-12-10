@@ -146,16 +146,6 @@ footer span:nth-child(2){text-align:center}
 .reveal{opacity:1;transform:none;transition:opacity .65s ease,transform .65s cubic-bezier(.2,.7,.2,1)}
 body.js-enabled .reveal:not(.visible){opacity:0;transform:translateY(18px)}
 .reveal.visible{opacity:1;transform:translateY(0)}
-.intro-screen{position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:center;background:var(--pine);color:var(--paper);transition:opacity .65s ease,visibility .65s ease}
-.intro-word{font:600 clamp(4rem,13vw,8rem)/1 var(--serif);letter-spacing:-.09em;animation:word-rise .8s cubic-bezier(.2,.75,.25,1) both}
-.intro-word span{color:var(--lime)}
-.intro-line{width:0;height:1px;margin:24px 0 14px;background:var(--lime);animation:line-grow .8s .25s ease forwards}
-.intro-screen p{opacity:0;color:#aabbb0;font-size:.6rem;letter-spacing:.23em;animation:fade-in .6s .45s forwards}
-.intro-done .intro-screen{opacity:0;visibility:hidden;pointer-events:none}
-.intro-pending main,.intro-pending .site-header,.intro-pending footer{visibility:hidden}
-@keyframes word-rise{from{opacity:0;transform:translateY(22px);filter:blur(7px)}to{opacity:1;transform:translateY(0);filter:blur(0)}}
-@keyframes line-grow{to{width:min(170px,34vw)}}
-@keyframes fade-in{to{opacity:1}}
 @media(max-width:1050px){
  .nav{gap:16px}.nav a{font-size:.74rem}
  .hero{padding-left:6vw;padding-right:6vw}
@@ -302,6 +292,9 @@ body{overflow-x:hidden}
 }
 .site-header .nav{display:flex;align-items:center}
 .site-header .nav a{white-space:nowrap}
+.site-header .nav a.is-active{color:var(--lime)!important}
+.site-header .nav a.is-active:after{content:"";position:absolute;left:0;right:0;bottom:-13px;height:2px;background:var(--lime)}
+.site-header .nav a{position:relative}
 .site-header .brand{flex:0 0 auto}
 .site-header .theme-toggle{flex:0 0 44px}
 .hero{padding-top:108px!important;min-height:max(760px,100svh)!important}
@@ -314,7 +307,6 @@ section[id]{scroll-margin-top:100px}
 .reveal,.reveal.visible,body.js-enabled .reveal:not(.visible){
  opacity:1!important;transform:none!important;transition:none!important;visibility:visible!important
 }
-.intro-screen{display:none!important}
 @media(max-width:1050px) and (min-width:761px){
  .site-header{width:calc(100% - 3%);padding:0 18px!important}
  .site-header .nav{gap:clamp(8px,1.2vw,14px)}
