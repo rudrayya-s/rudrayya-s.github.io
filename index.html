@@ -20,15 +20,15 @@
   <a class="skip-link" href="#main">Skip to content</a>
   <div class="reading-progress" aria-hidden="true"><span id="progress"></span></div>
   <header class="header" id="top">
-    <a class="wordmark" href="#top" aria-label="Rudrayya home">folio<span>.</span></a>
+    <a class="wordmark" href="#home" aria-label="Rudrayya home">folio<span>.</span></a>
     <button class="menu-button" id="menuButton" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="siteNav"><span></span><span></span></button>
     <nav class="nav" id="siteNav" aria-label="Main navigation">
-      <a href="#top">Home</a><a href="#about">About</a><a href="#expertise">Skills</a><a href="#experience">Experience</a><a href="#work">Projects</a><a href="#education">Education</a><a class="nav-cta" href="#contact">Contact</a>
+      <a href="#home">Home</a><a href="#about">About</a><a href="#expertise">Skills</a><a href="#experience">Experience</a><a href="#work">Projects</a><a href="#education">Education</a><a class="nav-cta" href="#contact">Contact</a>
     </nav>
   </header>
 
   <main id="main">
-    <section class="hero" aria-labelledby="hero-title">
+    <section class="hero" id="home" aria-labelledby="hero-title">
       <div class="hero-content hero-grid">
         <div class="hero-copy">
           <p class="hero-greeting"><span class="status-dot"></span>Hello, I'm</p>
@@ -119,37 +119,63 @@
     </section>
   </main>
 
-  <footer class="footer"><a class="wordmark footer-mark" href="#top">folio<span>.</span></a><span>Designed with curiosity. Built around quality.</span><span>© <b id="year"></b> Rudrayya S</span></footer>
+  <footer class="footer"><a class="wordmark footer-mark" href="#home">folio<span>.</span></a><span>Designed with curiosity. Built around quality.</span><span>© <b id="year"></b> Rudrayya S</span></footer>
 
   <script>
     const menuButton = document.getElementById('menuButton');
     const siteNav = document.getElementById('siteNav');
+    const header = document.querySelector('.header');
+    const progress = document.getElementById('progress');
+
     const closeMenu = () => {
       menuButton.setAttribute('aria-expanded', 'false');
       menuButton.setAttribute('aria-label', 'Open menu');
       siteNav.classList.remove('is-open');
     };
+    const openMenu = () => {
+      menuButton.setAttribute('aria-expanded', 'true');
+      menuButton.setAttribute('aria-label', 'Close menu');
+      siteNav.classList.add('is-open');
+    };
     menuButton.addEventListener('click', () => {
-      const open = menuButton.getAttribute('aria-expanded') !== 'true';
-      menuButton.setAttribute('aria-expanded', String(open));
-      menuButton.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
-      siteNav.classList.toggle('is-open', open);
+      if (menuButton.getAttribute('aria-expanded') === 'true') closeMenu();
+      else openMenu();
     });
+
+    // Use an actual scroll action for Home links: #top points to a fixed header,
+    // which some mobile browsers do not scroll to when activated.
+    document.querySelectorAll('a[href="#home"]').forEach(link => {
+      link.addEventListener('click', event => {
+        event.preventDefault();
+        closeMenu();
+        window.scrollTo({ top: 0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+        if (window.location.hash !== '#home') history.replaceState(null, '', '#home');
+      });
+    });
+
     siteNav.querySelectorAll('a').forEach(link => link.addEventListener('click', closeMenu));
-    document.addEventListener('keydown', event => { if (event.key === 'Escape') closeMenu(); });
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape') {
+        closeMenu();
+        menuButton.focus();
+      }
+    });
     document.addEventListener('click', event => {
       if (!event.target.closest('.header')) closeMenu();
     });
-    const header = document.querySelector('.header');
-    const progress = document.getElementById('progress');
-    const updateScrollUI = () => {
+    window.addEventListener('resize', () => {
+      if (window.innerWidth > 768) closeMenu();
+      updateScrollUI();
+    });
+
+    function updateScrollUI() {
       header.classList.toggle('is-scrolled', window.scrollY > 18);
       const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
       progress.style.width = (maxScroll > 0 ? window.scrollY / maxScroll * 100 : 0) + '%';
-    };
+    }
     window.addEventListener('scroll', updateScrollUI, { passive: true });
-    window.addEventListener('resize', updateScrollUI);
     updateScrollUI();
+
     document.getElementById('year').textContent = new Date().getFullYear();
     const revealTargets = document.querySelectorAll('.section-aside, .section-content, .case-row, .method-steps article, .contact-content');
     if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
@@ -165,6 +191,7 @@
     } else {
       revealTargets.forEach(target => target.classList.add('in-view'));
     }
+
     const sections = [...document.querySelectorAll('main section[id]')];
     const navLinks = [...siteNav.querySelectorAll('a[href^="#"]')];
     const sectionObserver = new IntersectionObserver(entries => {
