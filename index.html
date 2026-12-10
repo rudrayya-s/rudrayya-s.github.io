@@ -16,8 +16,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
-  <noscript><style>.intro-screen{display:none!important}.intro-pending main,.intro-pending .site-header,.intro-pending footer{visibility:visible!important}.reveal{opacity:1!important;transform:none!important}</style></noscript>
-</head>
+  </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to content</a>
   <div class="scroll-progress" aria-hidden="true"><span id="progress"></span></div>
@@ -120,6 +119,7 @@
       if (restoreFocus) menuToggle.focus();
     };
     mainNav.querySelectorAll('a').forEach(link => link.addEventListener('click', () => closeMobileNav()));
+    document.querySelector('.brand').addEventListener('click', () => closeMobileNav());
     document.addEventListener('keydown', event => {
       if (event.key === 'Escape' && menuToggle.getAttribute('aria-expanded') === 'true') {
         closeMobileNav(true);
@@ -132,6 +132,21 @@
       }
     });
     document.getElementById('year').textContent = new Date().getFullYear();
+    const sectionLinks = [...mainNav.querySelectorAll('a[href^="#"]')];
+    const updateActiveSection = () => {
+      let activeId = 'home';
+      document.querySelectorAll('main section[id]').forEach(section => {
+        if (section.getBoundingClientRect().top <= 145) activeId = section.id;
+      });
+      sectionLinks.forEach(link => {
+        const active = link.getAttribute('href') === '#' + activeId;
+        link.classList.toggle('is-active', active);
+        if (active) link.setAttribute('aria-current', 'location');
+        else link.removeAttribute('aria-current');
+      });
+    };
+    window.addEventListener('scroll', updateActiveSection, { passive: true });
+    updateActiveSection();
 const themeToggle = document.getElementById('themeToggle');
     themeToggle.addEventListener('click', () => {
       const light = document.body.classList.toggle('light-hero');
