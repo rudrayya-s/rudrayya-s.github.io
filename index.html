@@ -181,7 +181,23 @@ const progress = document.getElementById('progress');
       const max = document.documentElement.scrollHeight - window.innerHeight;
       progress.style.width = (max > 0 ? window.scrollY / max * 100 : 0) + '%';
     }, { passive: true });
-    document.querySelectorAll('.reveal').forEach(el => el.classList.add('visible'));
+    const revealItems = document.querySelectorAll('.reveal');
+    if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      const revealObserver = new IntersectionObserver((entries, observer) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, {
+        threshold: 0.12,
+        rootMargin: '0px 0px -48px 0px'
+      });
+      revealItems.forEach(el => revealObserver.observe(el));
+    } else {
+      revealItems.forEach(el => el.classList.add('visible'));
+    }
   </script>
 </body>
 </html>
