@@ -23,8 +23,7 @@
   <header class="site-header">
 <a class="brand" href="#home" aria-label="folio home">folio<span>.</span></a>
 <button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-controls="mainNav" aria-expanded="false"><span></span><span></span></button>
-<nav class="nav" id="mainNav" aria-label="Main navigation"><a class="nav-home" href="#home">Home</a><a href="#about">About</a><a href="#skills">Skills</a><a href="#experience">Experience</a><a href="#work">Projects</a><a href="#approach">Approach</a><a href="#education">Education</a><a class="nav-contact" href="#contact">Let’s talk</a></nav>
-<button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to light theme" title="Switch theme"><span aria-hidden="true">☼</span></button>
+<nav class="nav" id="mainNav" aria-label="Main navigation"><a class="nav-home" href="#home">Home</a><a href="#about">About</a><a href="#skills">Skills</a><a href="#experience">Experience</a><a href="#work">Projects</a><a href="#education">Education</a><a class="nav-contact" href="#contact">Contact</a></nav>
 </header>
 
   <main id="main-content">
@@ -176,13 +175,7 @@
     };
     window.addEventListener('scroll', updateActiveSection, { passive: true });
     updateActiveSection();
-const themeToggle = document.getElementById('themeToggle');
-    themeToggle.addEventListener('click', () => {
-      const light = document.body.classList.toggle('light-hero');
-      themeToggle.setAttribute('aria-label', light ? 'Switch to dark theme' : 'Switch to light theme');
-      themeToggle.querySelector('span').textContent = light ? '☾' : '☼';
-    });
-    const progress = document.getElementById('progress');
+const progress = document.getElementById('progress');
     window.addEventListener('scroll', () => {
       const max = document.documentElement.scrollHeight - window.innerHeight;
       progress.style.width = (max > 0 ? window.scrollY / max * 100 : 0) + '%';
