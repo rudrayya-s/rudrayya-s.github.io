@@ -174,19 +174,19 @@ footer span:nth-child(2){text-align:center}
  .nav a{padding:10px 0;border-bottom:1px solid rgba(255,255,255,.1);font-size:.87rem}
  .nav a.is-active:after{display:none}
  .nav .nav-contact{margin-top:7px;padding:11px 0;border:0}
- .hero{align-items:flex-start;min-height:100vh;min-height:100svh;padding:250px 7vw 174px;background-position:68% top;background-image:linear-gradient(180deg,rgba(14,22,19,.28) 0%,rgba(14,22,19,.68) 38%,rgba(14,22,19,.96) 64%,rgba(14,22,19,.99) 100%),url("assets/rudrayya-professional.jpg")}
- .hero-content{min-height:auto;align-items:flex-start}
- .hero-copy{width:min(100%,560px);padding:0}
+ .hero{align-items:flex-start;min-height:100vh;min-height:100svh;padding:260px 7vw 60px;background-position:65% top;background-image:linear-gradient(180deg,rgba(14,22,19,.20) 0%,rgba(14,22,19,.38) 25%,rgba(14,22,19,.72) 48%,rgba(14,22,19,.96) 72%,rgba(14,22,19,.99) 100%),url("assets/rudrayya-professional.jpg")}
+ .hero-content{display:flex;flex-direction:column;align-items:flex-start;min-height:auto;width:100%}
+ .hero-copy{width:100%;padding-top:0}
  .availability{font-size:.78rem;padding:8px 14px}
- .hero h1{font-size:clamp(3rem,10.5vw,4.6rem);margin:17px 0 12px}
+ .hero h1{font-size:clamp(2.2rem,8.5vw,2.8rem);white-space:nowrap;margin:17px 0 12px}
  .hero-tagline{font-size:clamp(1.8rem,6.5vw,2.55rem);margin-bottom:16px}
  .hero-intro{max-width:500px;font-size:.91rem;line-height:1.65;margin-bottom:22px;color:rgba(255,255,255,.94)}
- .hero-buttons{align-items:flex-start;justify-content:flex-start;flex-direction:column;gap:10px;width:max-content;max-width:100%}
+ .hero-buttons{display:flex;align-items:flex-start;justify-content:flex-start;flex-direction:column;gap:10px;width:100%;max-width:100%}
  .hero-buttons .btn{align-self:flex-start;min-height:46px}
- .hero-values{position:relative;left:auto;bottom:auto;grid-template-columns:repeat(3,minmax(0,1fr));width:100%;margin-top:34px;overflow:hidden}
- .hero-values div{min-height:82px;padding:10px 5px;gap:6px}
+ .hero-values{position:relative;left:auto;bottom:auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:100%;margin-top:32px;opacity:1;filter:none;overflow:hidden}
+ .hero-values div{min-width:0;min-height:82px;padding:10px 5px;gap:6px;opacity:1}
  .hero-values svg{width:22px;height:22px}
- .hero-values b{font-size:clamp(.55rem,2.1vw,.7rem);white-space:normal;text-align:center}
+ .hero-values b{color:#fff;font-size:clamp(.68rem,2.5vw,.76rem);text-align:center;white-space:normal}
  .scroll-cue{display:none!important}
  .section{grid-template-columns:1fr;gap:20px;padding:76px 7vw}
  .section-label{max-width:220px}
@@ -220,21 +220,16 @@ footer span:nth-child(2){text-align:center}
 }
 @media(max-width:430px){
  .hero{padding-left:6vw;padding-right:6vw}
- .hero h1{font-size:clamp(2.7rem,10vw,3.45rem)}
  .hero-tagline{font-size:clamp(1.55rem,6vw,2rem)}
  .hero-intro{font-size:.86rem}
  .hero-values{margin-top:29px}
  .hero-values div{min-height:76px;padding:8px 3px}
- .hero-values b{font-size:.52rem}
  .section{padding-left:6vw;padding-right:6vw}
  .contact-section{padding-left:6vw;padding-right:6vw}
 }
 @media(max-width:360px){
- .hero{padding-top:230px}
- .hero h1{font-size:2.45rem}
  .hero-tagline{font-size:1.42rem}
  .hero-intro{font-size:.81rem}
- .hero-values b{font-size:.47rem}
  .section h2{font-size:2.45rem}
 }
 @media(prefers-reduced-motion:reduce){
