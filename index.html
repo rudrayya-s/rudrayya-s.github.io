@@ -28,14 +28,39 @@
 </header>
 
   <main id="main-content">
-    <section class="hero" id="home">
-<div class="hero-backdrop" aria-hidden="true"></div><div class="hero-glass">
-<div class="hero-grid">
-<div class="hero-copy reveal"><div class="availability"><i></i> HELLO, I'M</div><h1>Rudrayya <em>S</em></h1><p class="hero-tagline">I turn Quality into<br><strong>Confidence.</strong></p><p class="hero-intro">QA Engineer with a passion for delivering high-quality software through innovation, automation and continuous improvement.</p><div class="hero-buttons"><a class="btn btn-primary" href="#work">Explore My Work <span>›</span></a><a class="btn btn-quiet" href="#contact">Get in Touch <span>✉</span></a></div></div>
-<div class="portrait-wrap reveal"><img class="portrait" src="assets/rudrayya-professional.jpg" alt="Rudrayya wearing a navy suit and white shirt, holding a laptop"></div>
-</div>
-<div class="hero-values" aria-label="Core values"><div><span>♢</span><b>Quality First</b></div><div><span>ϟ</span><b>Driven to Improve</b></div><div><span>♧</span><b>Team Player</b></div></div>
-<a class="scroll-cue" href="#about"><span>↓</span> Scroll Down</a></div></section>
+    <section class="hero" id="home" aria-label="Introduction">
+      <div class="hero-content">
+        <div class="hero-copy">
+          <div class="availability"><i aria-hidden="true"></i><span>Hello, I'm</span></div>
+          <h1>Rudrayya <span>S</span></h1>
+          <p class="hero-tagline">I turn Quality into<br><strong>Confidence.</strong></p>
+          <p class="hero-intro">QA Engineer with a passion for delivering high-quality software through innovation, automation and continuous improvement.</p>
+          <div class="hero-buttons">
+            <a class="btn btn-primary" href="#work">Explore My Work <span aria-hidden="true">›</span></a>
+            <a class="btn btn-quiet" href="#contact">Get in Touch <span aria-hidden="true">✉</span></a>
+          </div>
+        </div>
+        <div class="hero-values" aria-label="Core values">
+          <div>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5 20 6v5.7c0 5-3.4 8.4-8 10.3-4.6-1.9-8-5.3-8-10.3V6l8-3.5Z"/><path d="m8.5 12 2.2 2.2 4.8-5"/></svg>
+            <b>Quality First</b>
+          </div>
+          <div>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 2 5 13h6l-.5 9L19 10h-6l.5-8Z"/></svg>
+            <b>Driven to Improve</b>
+          </div>
+          <div>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 20v-1.7a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4V20"/><circle cx="9" cy="7" r="3.5"/><path d="M22 20v-1.7a4 4 0 0 0-3-3.9M16 3.2a3.5 3.5 0 0 1 0 6.7"/></svg>
+            <b>Team Player</b>
+          </div>
+        </div>
+        <a class="scroll-cue" href="#about" aria-label="Scroll down to About">
+          <span class="scroll-label">Scroll Down</span>
+          <span class="scroll-line" aria-hidden="true"></span>
+          <span class="scroll-arrow" aria-hidden="true">↓</span>
+        </a>
+      </div>
+    </section>
 
     <section class="section about-section" id="about">
       <div class="section-label reveal"><span>01 / ABOUT</span><i></i></div>
@@ -131,6 +156,10 @@
         closeMobileNav();
       }
     });
+    const siteHeader = document.querySelector('.site-header');
+    const updateHeaderSurface = () => siteHeader.classList.toggle('is-scrolled', window.scrollY > 24);
+    window.addEventListener('scroll', updateHeaderSurface, { passive: true });
+    updateHeaderSurface();
     document.getElementById('year').textContent = new Date().getFullYear();
     const sectionLinks = [...mainNav.querySelectorAll('a[href^="#"]')];
     const updateActiveSection = () => {
