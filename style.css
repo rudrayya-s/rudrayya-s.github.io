@@ -165,62 +165,49 @@ footer span:nth-child(2){text-align:center}
  .hero-values{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
 @media(max-width:768px){
- html{scroll-padding-top:76px}
- .site-header{height:68px;padding:0 5vw;gap:10px;background:rgba(13,25,20,.34);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
- .brand{font-size:1.55rem}
- .menu-toggle{display:flex;order:3;width:42px;height:42px;flex:0 0 42px;align-items:center;justify-content:center;flex-direction:column;gap:5px;border:1px solid rgba(255,255,255,.32);border-radius:50%;background:rgba(255,255,255,.08);cursor:pointer}
- .menu-toggle span{width:15px;height:1px;background:#fff;transition:transform .2s ease}
- .menu-toggle[aria-expanded=true] span:first-child{transform:translateY(3px) rotate(45deg)}
- .menu-toggle[aria-expanded=true] span:last-child{transform:translateY(-3px) rotate(-45deg)}
- .nav{position:absolute;top:68px;left:0;right:0;display:flex;max-height:0;overflow:hidden;flex-direction:column;align-items:stretch;gap:0;padding:0 22px;background:rgba(13,25,20,.98);border:1px solid rgba(255,255,255,.12);border-top:0;border-radius:0 0 16px 16px;opacity:0;visibility:hidden;pointer-events:none;transform:translateY(-5px);transition:max-height .28s ease,opacity .2s ease,transform .2s ease,visibility .2s}
- .nav.is-open{max-height:490px;padding-top:9px;padding-bottom:14px;opacity:1;visibility:visible;pointer-events:auto;transform:translateY(0)}
- .nav a{padding:10px 0;border-bottom:1px solid rgba(255,255,255,.1);font-size:.87rem}
- .nav a.is-active:after{display:none}
- .nav .nav-contact{margin-top:7px;padding:11px 0;border:0}
- .hero{align-items:flex-start;min-height:0;padding:104px 7vw 54px;background:#121a17}
- .hero-content{display:grid;grid-template-columns:1fr;grid-template-rows:auto auto auto;align-items:start;gap:25px;min-height:0;width:100%}
- .hero-portrait{grid-column:1;grid-row:1;display:block;width:100%;max-width:380px;height:auto;max-height:none;margin:0 auto;border-radius:16px;object-fit:contain;object-position:center;filter:none}
- .hero-copy{grid-column:1;grid-row:2;width:100%;max-width:560px;padding:0}
- .availability{font-size:.78rem;padding:8px 14px}
- .hero h1{font-size:clamp(2.2rem,8.5vw,2.8rem);white-space:nowrap;margin:17px 0 12px}
- .hero-tagline{font-size:clamp(1.8rem,6.5vw,2.55rem);margin-bottom:16px}
- .hero-intro{max-width:500px;font-size:.91rem;line-height:1.65;margin-bottom:22px;color:rgba(255,255,255,.94)}
- .hero-buttons{display:flex;align-items:flex-start;justify-content:flex-start;flex-direction:row;flex-wrap:wrap;gap:10px;width:100%;max-width:100%}
- .hero-buttons .btn{align-self:flex-start;min-height:46px}
- .hero-values{position:relative;left:auto;bottom:auto;grid-column:1;grid-row:3;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:100%;max-width:none;margin-top:0;opacity:1;filter:none;overflow:hidden}
- .hero-values div{min-width:0;min-height:82px;padding:10px 5px;gap:6px;opacity:1}
- .hero-values svg{width:22px;height:22px}
- .hero-values b{color:#fff;font-size:clamp(.68rem,2.5vw,.76rem);text-align:center;white-space:normal}
- .scroll-cue{display:none!important}
- .section{grid-template-columns:1fr;gap:20px;padding:76px 7vw}
- .section-label{max-width:220px}
- .section h2{font-size:clamp(2.65rem,9vw,4rem);margin-bottom:28px}
- .about-columns{grid-template-columns:1fr;gap:18px}
- .about-lead{font-size:1.2rem}
- .skills-grid{grid-template-columns:1fr}
- .skill-card{min-height:0;padding:24px}
- .work-grid{grid-template-columns:1fr}
- .work-card{min-height:0}
- .work-card h3{margin-top:19px}
- .experience-item{grid-template-columns:1fr;gap:9px;padding:24px 0}
- .experience-heading{display:block}
- .current-pill{margin-top:7px}
- .approach-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
- .approach-card{margin-right:12px;padding:19px 12px 20px 0}
- .approach-card:nth-child(2){border-right:0;margin-right:0}
- .approach-card:nth-child(n+3){border-top:1px solid var(--line)}
- .approach-card h3{margin-top:18px}
- .education-section{padding-top:66px;padding-bottom:66px}
- .education-content{align-items:flex-start;flex-direction:column;gap:25px}
- .grade-card{width:100%;height:150px;flex-basis:auto}
- .contact-section{padding:76px 7vw 88px}
- .contact-section h2{font-size:clamp(3.8rem,14vw,6rem)}
- .contact-kicker{margin-top:30px}
- .contact-actions{align-items:flex-start;flex-direction:column;gap:18px}
- .contact-mark{right:4vw;bottom:-.04em;font-size:clamp(5rem,19vw,8rem);max-width:92%}
- footer{display:grid;grid-template-columns:auto 1fr;gap:8px 14px;padding:22px 7vw}
- footer span:nth-child(2){grid-column:1/-1;grid-row:2;text-align:left}
- footer span:last-child{text-align:right}
+  html{scroll-padding-top:76px}
+  .site-header{height:68px;padding:0 5vw;gap:10px;background:rgba(13,25,20,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+  .brand{font-size:1.55rem}
+  .menu-toggle{display:flex;order:3;width:42px;height:42px;flex:0 0 42px;align-items:center;justify-content:center;flex-direction:column;gap:5px;border:1px solid rgba(255,255,255,.32);border-radius:50%;background:rgba(255,255,255,.08);cursor:pointer}
+  .menu-toggle span{width:15px;height:1px;background:#fff;transition:transform .2s ease}
+  .menu-toggle[aria-expanded=true] span:first-child{transform:translateY(3px) rotate(45deg)}
+  .menu-toggle[aria-expanded=true] span:last-child{transform:translateY(-3px) rotate(-45deg)}
+  .nav{position:absolute;top:68px;left:0;right:0;display:flex;max-height:0;overflow:hidden;flex-direction:column;align-items:stretch;gap:0;padding:0 22px;background:rgba(13,25,20,.98);border:1px solid rgba(255,255,255,.12);border-top:0;border-radius:0 0 16px 16px;opacity:0;visibility:hidden;pointer-events:none;transform:translateY(-5px);transition:max-height .28s ease,opacity .2s ease,transform .2s ease,visibility .2s}
+  .nav.is-open{max-height:490px;padding-top:9px;padding-bottom:14px;opacity:1;visibility:visible;pointer-events:auto;transform:translateY(0)}
+  .nav a{padding:10px 0;border-bottom:1px solid rgba(255,255,255,.1);font-size:.87rem}
+  .nav a.is-active:after{display:none}
+  .nav .nav-contact{margin-top:7px;padding:11px 0;border:0}
+
+  .hero{align-items:flex-start;min-height:0;padding:96px 6vw 54px;background:#121a17 !important;background-image:none !important}
+  .hero-content{display:flex !important;flex-direction:column;align-items:flex-start;gap:24px;min-height:0;width:100%}
+  .hero-portrait{display:block;width:100%;max-width:360px;height:auto;max-height:none;margin:0 auto;border-radius:16px;object-fit:contain;object-position:center;filter:none;box-shadow:0 16px 40px rgba(0,0,0,.35)}
+  .hero-copy{width:100%;max-width:560px;padding:0}
+  .availability{font-size:.78rem;padding:8px 14px}
+  .hero h1{font-size:clamp(2.2rem,8.5vw,2.8rem);white-space:nowrap;margin:16px 0 10px}
+  .hero-tagline{font-size:clamp(1.75rem,6.5vw,2.35rem);margin-bottom:16px}
+  .hero-intro{font-size:.94rem;margin-bottom:24px}
+  .hero-buttons{display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;width:100%;gap:10px}
+  .hero-buttons .btn{align-self:flex-start;min-width:195px;justify-content:space-between}
+  .hero-values{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:100%;max-width:100%;margin-top:8px}
+  .hero-values div{min-width:0;min-height:84px;padding:12px 6px}
+  .hero-values svg{width:22px;height:22px}
+  .hero-values b{font-size:clamp(.66rem,2.4vw,.76rem);text-align:center;white-space:normal;line-height:1.25}
+  .scroll-cue{display:none !important}
+  .section{grid-template-columns:1fr;gap:18px;padding:68px 6vw}
+  .section-label{max-width:180px}
+  .about-columns,.skills-grid,.work-grid{grid-template-columns:1fr}
+  .experience-item{grid-template-columns:1fr;gap:8px}
+  .experience-heading{display:block}
+  .approach-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .approach-card{margin-right:12px;padding:18px 12px 18px 0}
+  .approach-card:nth-child(2){border-right:0;margin-right:0}
+  .approach-card:nth-child(n+3){border-top:1px solid var(--line)}
+  .education-content{flex-direction:column;align-items:flex-start}
+  .grade-card{width:100%;height:145px;flex-basis:auto}
+  .contact-section{padding:72px 6vw 82px}
+  .contact-actions{flex-direction:column;align-items:flex-start}
+  footer{flex-direction:column;align-items:flex-start;padding:24px 6vw}
+  footer span:nth-child(2){text-align:left}
 }
 @media(max-width:430px){
  .hero{padding-left:6vw;padding-right:6vw}
